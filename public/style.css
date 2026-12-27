@@ -1,0 +1,273 @@
+/* General settings */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f5f4f8;
+    color: #242136;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 900px;
+    margin: 48px auto;
+    padding: 0 20px;
+}
+
+
+/* Header */
+
+.brand {
+    color: #6845b7;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 36px;
+    margin: 0;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 16px;
+}
+
+.muted {
+    color: #666175;
+}
+
+a {
+    color: #5b38a6;
+}
+
+
+/* Statistics */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 24px 0;
+}
+
+.stat,
+.panel {
+    background: white;
+    border: 1px solid #e7e3ef;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.stat span {
+    color: #666175;
+}
+
+.stat strong {
+    display: block;
+    font-size: 32px;
+    color: #5b38a6;
+}
+
+
+/* Form */
+
+.panel {
+    margin: 16px 0;
+}
+
+.task-form,
+.actions,
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+input,
+select,
+button,
+.secondary,
+.danger {
+    font: inherit;
+    border-radius: 8px;
+    padding: 10px 12px;
+}
+
+input,
+select {
+    border: 1px solid #ccc6d8;
+    background: white;
+    color: #242136;
+}
+
+input[name="title"] {
+    flex: 1;
+    min-width: 190px;
+}
+
+button {
+    border: 1px solid transparent;
+    background: #6845b7;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #543592;
+}
+
+
+/* Action buttons */
+
+.secondary,
+.danger {
+    display: inline-block;
+    border: 1px solid #ddd7e9;
+    background: #f3effa;
+    color: #50328d;
+    text-decoration: none;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.secondary:hover {
+    background: #e9e2f6;
+}
+
+.danger,
+.danger:hover {
+    background: #fff1f2;
+    color: #a52436;
+}
+
+
+/* Filters */
+
+.list-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filters a {
+    text-decoration: none;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: #585267;
+}
+
+.filters a.selected {
+    background: #e9e2f6;
+    color: #50328d;
+    font-weight: bold;
+}
+
+
+/* Tasks */
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 16px 0;
+    border-top: 1px solid #e7e3ef;
+    flex-wrap: wrap;
+}
+
+.task-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.task-title {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.task small {
+    color: #666175;
+}
+
+.done .task-title {
+    text-decoration: line-through;
+    color: #666175;
+}
+
+
+/* Priority badges */
+
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    margin-right: 6px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.low {
+    background: #e3f6e9;
+    color: #24633b;
+}
+
+.medium {
+    background: #fff2d5;
+    color: #79520a;
+}
+
+.high {
+    background: #ffe6ea;
+    color: #962d40;
+}
+
+
+/* Accessibility */
+
+:focus-visible {
+    outline: 3px solid #8460d1;
+    outline-offset: 3px;
+}
+
+
+/* Responsive design */
+
+@media (max-width: 600px) {
+
+    .container {
+        margin: 24px auto;
+        padding: 0 12px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat,
+    .panel {
+        padding: 16px;
+    }
+
+    .task-form input,
+    .task-form select,
+    .task-form button {
+        width: 100%;
+    }
+
+    .actions {
+        width: 100%;
+    }
+
+    .task-info {
+        flex-basis: 100%;
+    }
+
+}
