@@ -2,11 +2,55 @@
 
 declare(strict_types=1);
 
-session_start();
-
 require __DIR__ . '/database.php';
 
-$_SESSION['csrf'] ??= bin2hex(random_bytes(32));
+ini_set('session.use_strict_mode', '1');
+
+session_set_cookie_params([
+    'lifetime' => isProduction() ? DEMO_LIFETIME_SECONDS : 0,
+    'path' => '/',
+    'secure' => isProduction(),
+    'httponly' => true,
+    'samesite' => 'Lax',
+]);
+
+if (isProduction()) {
+    require __DIR__ . '/DemoSessionHandler.php';
+
+    $demoSessions = new DemoSessionHandler($pdo);
+    session_set_save_handler($demoSessions, true);
+}
+
+session_start();
+
+if (!isset($_SESSION['csrf'])) {
+
+    // New demo visitor: remove expired data, then check the overall limit
+
+    if (isProduction()) {
+        $demoSessions->gc(0);
+
+        if ($demoSessions->isFull()) {
+            session_abort();
+            http_response_code(503);
+            exit('The demo is busy. Please try again later.');
+        }
+    }
+
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+}
+
+// Save now, so the session exists before the page reaches the browser
+
+session_write_close();
+
+// SQL condition and parameters limiting queries to the visitor's own tasks
+
+function taskScope(): array {
+    return isProduction()
+        ? ['session_id = ?', [DemoSessionHandler::key(session_id())]]
+        : ['TRUE', []];
+}
 
 function e(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
@@ -34,7 +78,7 @@ function requirePost(): void {
 
 function taskId(mixed $value): int {
     $id = filter_var($value, FILTER_VALIDATE_INT, [
-        'options' => ['min_range' => 1],
+        'options' => ['min_range' => 1, 'max_range' => 2147483647],
     ]);
 
     if ($id === false) {

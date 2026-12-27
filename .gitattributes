@@ -1,0 +1,2 @@
+# Copied into a Linux image, so never check out with CRLF
+docker/apache.conf text eol=lf

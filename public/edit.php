@@ -2,6 +2,8 @@
 
 require __DIR__ . '/../src/bootstrap.php';
 
+[$scope, $scopeParams] = taskScope();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     requirePost();
@@ -11,10 +13,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     [$title, $priority] = taskInput();
 
     $stmt = $pdo->prepare(
-        'UPDATE tasks SET title = ?, priority = ? WHERE id = ?'
+        "UPDATE tasks SET title = ?, priority = ? WHERE id = ? AND $scope"
     );
 
-    $stmt->execute([$title, $priority, $id]);
+    $stmt->execute([$title, $priority, $id, ...$scopeParams]);
 
     redirectHome();
 }
@@ -22,10 +24,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $id = taskId($_GET['id'] ?? null);
 
 $stmt = $pdo->prepare(
-    'SELECT * FROM tasks WHERE id = ?'
+    "SELECT * FROM tasks WHERE id = ? AND $scope"
 );
 
-$stmt->execute([$id]);
+$stmt->execute([$id, ...$scopeParams]);
 
 $task = $stmt->fetch();
 

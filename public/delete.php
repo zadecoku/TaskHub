@@ -6,10 +6,12 @@ requirePost();
 
 $id = taskId($_POST['id'] ?? null);
 
+[$scope, $scopeParams] = taskScope();
+
 $stmt = $pdo->prepare(
-    'DELETE FROM tasks WHERE id = ?'
+    "DELETE FROM tasks WHERE id = ? AND $scope"
 );
 
-$stmt->execute([$id]);
+$stmt->execute([$id, ...$scopeParams]);
 
 redirectHome();

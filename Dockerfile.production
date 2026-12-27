@@ -1,0 +1,28 @@
+FROM php:8.4-apache
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libpq-dev \
+    && docker-php-ext-install pdo_pgsql \
+    && rm -rf /var/lib/apt/lists/* \
+    && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && echo "expose_php = Off" > "$PHP_INI_DIR/conf.d/taskhub.ini" \
+    && a2enmod headers \
+    && : > /etc/apache2/ports.conf
+
+WORKDIR /var/www/taskhub
+
+COPY docker/apache.conf /etc/apache2/sites-available/000-default.conf
+COPY schema.sql schema.demo.sql ./
+COPY bin ./bin
+COPY src ./src
+COPY public ./public
+
+# APP_ENV=production enables demo isolation and HTTPS-only cookies.
+# Render sets PORT itself; 10000 is its default.
+ENV APP_ENV=production PORT=10000
+
+EXPOSE 10000
+
+USER www-data
+
+CMD ["sh", "-c", "php bin/init-db.php && exec apache2-foreground"]

@@ -10,28 +10,38 @@ if (!in_array($status, ['all', 'active', 'completed'], true)) {
     $status = 'all';
 }
 
-$where = match ($status) {
-    'active' => 'WHERE completed = FALSE',
-    'completed' => 'WHERE completed = TRUE',
+$filterSql = match ($status) {
+    'active' => 'AND completed = FALSE',
+    'completed' => 'AND completed = TRUE',
     default => '',
 };
 
 // Get tasks
 
-$tasks = $pdo->query(
+[$scope, $scopeParams] = taskScope();
+
+$stmt = $pdo->prepare(
     "SELECT id, title, priority,
         CASE WHEN completed THEN 1 ELSE 0 END AS is_completed
-     FROM tasks $where ORDER BY id DESC"
-)->fetchAll();
+     FROM tasks WHERE $scope $filterSql ORDER BY id DESC"
+);
+
+$stmt->execute($scopeParams);
+
+$tasks = $stmt->fetchAll();
 
 // Get statistics
 
-$stats = $pdo->query(
-    'SELECT COUNT(*) AS total,
+$stmt = $pdo->prepare(
+    "SELECT COUNT(*) AS total,
         COUNT(*) FILTER (WHERE completed = FALSE) AS active,
         COUNT(*) FILTER (WHERE completed = TRUE) AS completed
-     FROM tasks'
-)->fetch();
+     FROM tasks WHERE $scope"
+);
+
+$stmt->execute($scopeParams);
+
+$stats = $stmt->fetch();
 
 ?>
 
@@ -63,6 +73,16 @@ $stats = $pdo->query(
         <p class="muted">
             Organise your day, one task at a time.
         </p>
+
+        <?php if (isProduction()): ?>
+
+            <p class="muted">
+                Public demo: only you can see your tasks. They are deleted
+                24 hours after your first visit. Please don't enter
+                personal information.
+            </p>
+
+        <?php endif; ?>
     </header>
 
 

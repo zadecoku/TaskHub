@@ -2,19 +2,11 @@
 
 declare(strict_types=1);
 
-$host = getenv('DB_HOST');
-$name = getenv('DB_NAME');
-$user = getenv('DB_USER');
-$password = getenv('DB_PASSWORD');
-
-$dsn = "pgsql:host=$host;port=5432;dbname=$name";
+require_once __DIR__ . '/config.php';
 
 try {
-    $pdo = new PDO($dsn, $user, $password, [
-        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-    ]);
-} catch (PDOException $e) {
+    $pdo = connectDatabase();
+} catch (PDOException | RuntimeException $e) {
     error_log($e->getMessage());
     http_response_code(500);
     exit('Database connection failed.');

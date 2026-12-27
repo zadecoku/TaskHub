@@ -14,6 +14,7 @@ built with PHP and PostgreSQL.
 - Server-side input validation
 - CSRF protection
 - PDO prepared statements
+- Public demo mode with separate, temporary tasks for each visitor
 
 ## Technologies
 
@@ -23,6 +24,7 @@ built with PHP and PostgreSQL.
 - CSS3
 - JavaScript
 - Docker
+- Apache (production image)
 - Git
 
 ## Getting Started
@@ -45,13 +47,26 @@ docker compose up --build -d
 docker compose stop
 ```
 
+## Deployment
+
+`Dockerfile.production` builds an image for [Render](https://render.com).
+See [DEPLOYMENT.md](DEPLOYMENT.md) for step-by-step instructions.
+
+In production, TaskHub always runs as a public demo: visitors see only
+their own tasks, which are deleted after 24 hours. The local Docker Compose
+environment keeps your tasks permanently and has no such limits.
+
 ## Project Structure
 
 - `public/` - Application pages and styles
-- `src/` - Database connection and helper functions
+- `src/` - Database connection, sessions and helper functions
+- `bin/init-db.php` - Production database initialization
 - `schema.sql` - Database structure
-- `Dockerfile` - PHP environment
-- `compose.yaml` - Container configuration
+- `schema.demo.sql` - Additional structure for the public demo
+- `Dockerfile` - Local PHP environment
+- `compose.yaml` - Local container configuration
+- `Dockerfile.production` - Production image
+- `docker/apache.conf` - Production web server configuration
 
 ## Project Purpose
 
@@ -61,8 +76,9 @@ integration and web development fundamentals.
 
 ## Scope
 
-Local learning project without user authentication.
-Not intended for public production deployment.
+Learning project without user authentication. The local environment is for
+personal use on your own computer. The production image is only a public demo:
+it is not intended for storing real or personal data.
 
 ## Author
 
