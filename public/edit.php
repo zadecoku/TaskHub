@@ -45,6 +45,8 @@ if (!$task) {
 
     <title>Edit Task | TaskHub</title>
 
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
 </head>
 
